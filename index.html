@@ -3,106 +3,235 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>코인브리핑 — 실시간 알트코인 뉴스</title>
+<title>적립계산기 — ETF 장기 적립식 투자 시뮬레이터</title>
 <link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
 <header class="site-header">
   <div class="container header-inner">
-    <div class="logo">코인<span>브리핑</span></div>
+    <div class="logo">적립<span>계산기</span></div>
     <nav>
-      <a href="#" class="active">홈</a>
-      <a href="#">비트코인</a>
-      <a href="#">알트코인</a>
-      <a href="#">뉴스</a>
+      <a href="index.html" class="active">계산기</a>
+      <a href="etfs.html">ETF 비교</a>
     </nav>
-  </div>
-  <div class="container">
-    <span id="supabase-status" class="supabase-status">Supabase 연결 확인 중...</span>
   </div>
 </header>
 
+<div class="casual-banner">
+  <div class="container">
+    🙂 이 계산기는 재미 삼아 만든 참고용 도구예요. 과거 평균치를 미래에 그대로 대입한 단순 추정일 뿐이니, 너무 진지하게 받아들이지 마세요. 진짜 투자 결정은 전문가와 상의하시길!
+  </div>
+</div>
+
 <section class="hero">
   <div class="container">
-    <h1>최신 코인 뉴스를<br>한국어로 깔끔하게</h1>
-    <p>비트코인부터 알트코인까지, 해외 뉴스를 실시간으로 번역해서 코인별로 정리해드립니다.</p>
-    <div class="hero-search">
-      <input type="text" placeholder="코인 이름으로 검색 (예: 이더리움, 솔라나)">
-      <button type="button">검색</button>
-    </div>
+    <h1>매달 적립하면<br>몇 년 뒤 얼마가 될까?</h1>
+    <p>S&amp;P500, 나스닥100 같은 대표 해외 ETF의 과거 장기 평균 수익률을 기준으로,<br>
+    꾸준한 적립식 투자의 미래 자산을 미리 계산해보세요.</p>
   </div>
 </section>
 
 <main class="container">
 
-  <section class="section">
-    <div class="section-head">
-      <h2>인기 코인</h2>
-      <span class="sub">시가총액 기준</span>
+  <section class="section calc-section">
+    <div class="calc-form">
+
+      <button type="button" id="example-fill-button" class="example-button">✨ 예시로 빠르게 체험하기</button>
+
+      <div class="form-row form-row-2">
+        <div class="form-group tight">
+          <label for="initial-amount">초기 투자금액 (목돈, 선택)</label>
+          <div class="input-suffix">
+            <input type="text" inputmode="numeric" id="initial-amount" placeholder="0" value="0">
+            <span>원</span>
+          </div>
+        </div>
+
+        <div class="form-group tight">
+          <label for="monthly-amount">월 적립금액 (선택)</label>
+          <div class="input-suffix">
+            <input type="text" inputmode="numeric" id="monthly-amount" placeholder="500,000">
+            <span>원</span>
+          </div>
+        </div>
+      </div>
+      <span class="field-hint row-hint">목돈+월 적립금을 같이 쓰면 합산해서 계산합니다.</span>
+
+      <div class="form-row form-row-3">
+        <div class="form-group tight">
+          <label for="target-years">목표 기간</label>
+          <div class="input-suffix">
+            <input type="number" id="target-years" placeholder="10" min="1" max="50" step="1">
+            <span>년 후</span>
+          </div>
+        </div>
+
+        <div class="form-group tight">
+          <label for="inflation-rate">물가상승률</label>
+          <div class="input-suffix">
+            <input type="number" id="inflation-rate" placeholder="3" min="0" max="20" step="0.1" value="3">
+            <span>%/년</span>
+          </div>
+        </div>
+
+        <div class="form-group tight">
+          <label for="fx-rate">환율 변동률</label>
+          <div class="input-suffix">
+            <input type="number" id="fx-rate" placeholder="0" min="-20" max="20" step="0.1" value="0">
+            <span>%/년</span>
+          </div>
+        </div>
+      </div>
+      <span class="field-hint row-hint">환율은 원화 약세 +, 강세 -. 예측이 어려워 기본값은 0%입니다.</span>
+
+      <div class="form-group">
+        <label>세금 반영</label>
+        <div class="toggle-group" id="tax-mode-toggle">
+          <button type="button" class="toggle-btn active" data-value="pretax">세전</button>
+          <button type="button" class="toggle-btn" data-value="posttax">세후</button>
+        </div>
+      </div>
+
+      <div class="form-group" id="account-type-group">
+        <label>계좌 유형 (세후 선택 시 적용)</label>
+        <div class="toggle-group" id="account-type-toggle">
+          <button type="button" class="toggle-btn active" data-value="direct">해외주식 직접투자</button>
+          <button type="button" class="toggle-btn" data-value="isa">ISA 계좌</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>투자할 ETF 선택 (비중 합계 100%)</label>
+        <span class="field-hint">각 ETF의 자세한 설명·구성 종목은 <a href="etfs.html" target="_blank" class="inline-link">ETF 비교 페이지</a>에서 확인하세요.</span>
+        <div id="etf-selector" class="etf-selector"></div>
+        <span id="weight-sum" class="weight-sum">선택한 비중 합계: 0%</span>
+      </div>
+
+      <div id="calc-error" class="calc-error"></div>
+
+      <button id="calc-button" class="calc-button" type="button">미래 자산 계산하기</button>
     </div>
-    <div class="coin-grid">
-      <article class="coin-card">
-        <div class="coin-top">
-          <span class="coin-symbol">BTC</span>
-          <span class="coin-name">비트코인</span>
-        </div>
-        <p class="coin-headline">비트코인, 기관 매수세에 힘입어 강세 지속 전망</p>
-        <span class="coin-tag">뉴스 준비 중</span>
-      </article>
+  </section>
 
-      <article class="coin-card">
-        <div class="coin-top">
-          <span class="coin-symbol">ETH</span>
-          <span class="coin-name">이더리움</span>
-        </div>
-        <p class="coin-headline">이더리움 업그레이드 소식, 커뮤니티 반응은?</p>
-        <span class="coin-tag">뉴스 준비 중</span>
-      </article>
+  <section id="results" class="section results hidden">
+    <div class="section-head result-head">
+      <div>
+        <h2>계산 결과</h2>
+        <span id="result-sub" class="sub">과거 평균 수익률 기준 추정치 · 세전</span>
+      </div>
+      <button type="button" id="copy-link-button" class="copy-link-button">🔗 결과 링크 복사</button>
+    </div>
+    <p id="tax-note" class="inflation-note hidden"></p>
 
-      <article class="coin-card">
-        <div class="coin-top">
-          <span class="coin-symbol">SOL</span>
-          <span class="coin-name">솔라나</span>
-        </div>
-        <p class="coin-headline">솔라나 생태계 확장, 신규 프로젝트 잇달아 등장</p>
-        <span class="coin-tag">뉴스 준비 중</span>
-      </article>
+    <div class="result-grid">
+      <div class="result-card highlight">
+        <span class="result-label">예상 총 평가금액</span>
+        <span id="result-total" class="result-value">-</span>
+      </div>
+      <div class="result-card">
+        <span class="result-label">총 납입 원금</span>
+        <span id="result-principal" class="result-value">-</span>
+      </div>
+      <div class="result-card">
+        <span class="result-label">예상 투자 수익</span>
+        <span id="result-profit" class="result-value">-</span>
+      </div>
+      <div class="result-card">
+        <span class="result-label">예상 연간 배당금 (세전)</span>
+        <span id="result-dividend" class="result-value">-</span>
+      </div>
+    </div>
 
-      <article class="coin-card">
-        <div class="coin-top">
-          <span class="coin-symbol">XRP</span>
-          <span class="coin-name">리플</span>
-        </div>
-        <p class="coin-headline">리플, 규제 이슈 관련 최신 동향 정리</p>
-        <span class="coin-tag">뉴스 준비 중</span>
-      </article>
+    <table class="breakdown-table">
+      <thead>
+        <tr>
+          <th>ETF</th>
+          <th>비중</th>
+          <th>예상 평가금액</th>
+          <th>적용 수익률</th>
+        </tr>
+      </thead>
+      <tbody id="result-breakdown"></tbody>
+    </table>
 
-      <article class="coin-card">
-        <div class="coin-top">
-          <span class="coin-symbol">DOGE</span>
-          <span class="coin-name">도지코인</span>
-        </div>
-        <p class="coin-headline">도지코인, 커뮤니티 주도 이벤트로 관심 집중</p>
-        <span class="coin-tag">뉴스 준비 중</span>
-      </article>
+    <div class="section-head inflation-head">
+      <h2>월 적립액별 비교</h2>
+      <span class="sub">행을 클릭하면 아래 그래프·세전세후 비교가 그 금액 기준으로 바뀝니다</span>
+    </div>
+    <table class="breakdown-table clickable-table">
+      <thead>
+        <tr>
+          <th>월 적립액</th>
+          <th>총 평가금액</th>
+          <th>투자 수익</th>
+          <th>예상 연간 배당금</th>
+        </tr>
+      </thead>
+      <tbody id="amount-compare-table"></tbody>
+    </table>
 
-      <article class="coin-card">
-        <div class="coin-top">
-          <span class="coin-symbol">ADA</span>
-          <span class="coin-name">카르다노</span>
-        </div>
-        <p class="coin-headline">카르다노 개발 로드맵 업데이트 소식</p>
-        <span class="coin-tag">뉴스 준비 중</span>
-      </article>
+    <div class="section-head inflation-head">
+      <h2>자산 성장 그래프</h2>
+      <span id="chart-sub" class="sub">연도별 원금 대비 평가금액 · 세전 기준</span>
+    </div>
+    <div id="growth-chart" class="growth-chart"></div>
+
+    <div class="section-head inflation-head">
+      <h2>세전·세후·계좌별 한눈에 비교</h2>
+      <span id="tax-compare-sub" class="sub">위 결과가 세금·계좌 유형에 따라 어떻게 달라지는지</span>
+    </div>
+    <table class="breakdown-table">
+      <thead>
+        <tr>
+          <th>시나리오</th>
+          <th>총 평가금액</th>
+          <th>투자 수익</th>
+          <th>예상 연간 배당금</th>
+        </tr>
+      </thead>
+      <tbody id="tax-compare-table"></tbody>
+    </table>
+
+    <div class="section-head inflation-head">
+      <h2>배당금 재투자 효과 (복리)</h2>
+      <span class="sub">배당을 재투자할 때와 현금으로만 받을 때 비교 · 세전 기준</span>
+    </div>
+    <div class="compound-compare">
+      <div class="compound-card">
+        <span class="result-label">배당 재투자 (복리)</span>
+        <span id="result-reinvest" class="result-value accent-good">-</span>
+        <p class="compound-desc">받은 배당금도 계속 같은 ETF에 재투자해서 굴리는 경우</p>
+      </div>
+      <div class="compound-card">
+        <span class="result-label">배당 현금 수령 (복리 없음)</span>
+        <span id="result-cash" class="result-value">-</span>
+        <p class="compound-desc">배당금은 재투자하지 않고 현금으로만 모아두는 경우</p>
+      </div>
+    </div>
+    <p class="compound-gain">복리 효과로 얻는 추가 수익: <strong id="result-compound-gain">-</strong></p>
+
+    <div class="section-head inflation-head">
+      <h2>오늘 가치 기준 (실질 구매력)</h2>
+      <span id="inflation-sub" class="sub">물가상승률 3% 반영</span>
+    </div>
+    <p class="inflation-note">위 금액은 미래 시점의 명목 금액입니다. 그 사이 물가도 함께 오르기 때문에, 실제로 살 수 있는 가치는 물가상승률만큼 할인해서 봐야 합니다.</p>
+    <div class="result-grid">
+      <div class="result-card highlight">
+        <span class="result-label">오늘 가치 기준 총 자산</span>
+        <span id="result-real-total" class="result-value">-</span>
+      </div>
+      <div class="result-card">
+        <span class="result-label">오늘 가치 기준 연간 배당금</span>
+        <span id="result-real-dividend" class="result-value">-</span>
+      </div>
     </div>
   </section>
 
   <section class="section notice">
     <div class="notice-box">
-      <strong>이 페이지는 시작 페이지입니다.</strong>
-      <p>실시간 뉴스 수집, 자동 번역, 코인별 상세 페이지는 다음 단계에서 추가할 예정이에요.</p>
+      <strong>투자 조언이 아닙니다.</strong>
+      <p>이 계산기는 각 ETF의 과거 장기 평균 수익률·배당수익률을 그대로 미래에 적용한 추정치이며, 실제 수익률은 크게 달라질 수 있습니다. 투자 판단은 본인 책임 하에 신중히 결정하세요.</p>
     </div>
   </section>
 
@@ -110,11 +239,12 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p>© 2026 코인브리핑. 투자 조언이 아닙니다.</p>
+    <p>© 2026 적립계산기. 투자 조언이 아닙니다. · <a href="privacy.html" class="inline-link">개인정보처리방침</a></p>
   </div>
 </footer>
 
-<script src="config.js"></script>
-<script src="script.js"></script>
+<script src="data.js"></script>
+<script src="chart.js"></script>
+<script src="calculator.js"></script>
 </body>
 </html>

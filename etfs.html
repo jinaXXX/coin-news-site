@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETF 비교 — 적립계산기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo">적립<span>계산기</span></div>
+    <nav>
+      <a href="index.html">계산기</a>
+      <a href="etfs.html" class="active">ETF 비교</a>
+    </nav>
+  </div>
+</header>
+
+<div class="casual-banner">
+  <div class="container">
+    🙂 이 계산기는 재미 삼아 만든 참고용 도구예요. 너무 진지하게 받아들이지 마세요!
+  </div>
+</div>
+
+<section class="hero small">
+  <div class="container">
+    <h1>대표 해외 ETF 한눈에 비교</h1>
+    <p>수익률, 배당수익률, 구성 종목 성격이 ETF마다 다릅니다. 특징을 먼저 파악하고 계산기에서 조합해보세요.</p>
+  </div>
+</section>
+
+<main class="container">
+  <section class="section">
+    <div id="etf-compare-grid" class="etf-compare-grid"></div>
+  </section>
+
+  <section class="section notice">
+    <div class="notice-box">
+      <strong>수치는 과거 장기 평균 기준 추정치입니다.</strong>
+      <p>실제 수익률·배당수익률·구성 종목은 시장 상황에 따라 계속 바뀝니다. 최신 정보는 각 ETF 운용사 홈페이지에서 확인하세요.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 적립계산기. 투자 조언이 아닙니다. · <a href="privacy.html" class="inline-link">개인정보처리방침</a></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="compare.js"></script>
+</body>
+</html>
