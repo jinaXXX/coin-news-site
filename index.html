@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>코인브리핑 — 실시간 알트코인 뉴스</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo">코인<span>브리핑</span></div>
+    <nav>
+      <a href="#" class="active">홈</a>
+      <a href="#">비트코인</a>
+      <a href="#">알트코인</a>
+      <a href="#">뉴스</a>
+    </nav>
+  </div>
+  <div class="container">
+    <span id="supabase-status" class="supabase-status">Supabase 연결 확인 중...</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>최신 코인 뉴스를<br>한국어로 깔끔하게</h1>
+    <p>비트코인부터 알트코인까지, 해외 뉴스를 실시간으로 번역해서 코인별로 정리해드립니다.</p>
+    <div class="hero-search">
+      <input type="text" placeholder="코인 이름으로 검색 (예: 이더리움, 솔라나)">
+      <button type="button">검색</button>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <section class="section">
+    <div class="section-head">
+      <h2>인기 코인</h2>
+      <span class="sub">시가총액 기준</span>
+    </div>
+    <div class="coin-grid">
+      <article class="coin-card">
+        <div class="coin-top">
+          <span class="coin-symbol">BTC</span>
+          <span class="coin-name">비트코인</span>
+        </div>
+        <p class="coin-headline">비트코인, 기관 매수세에 힘입어 강세 지속 전망</p>
+        <span class="coin-tag">뉴스 준비 중</span>
+      </article>
+
+      <article class="coin-card">
+        <div class="coin-top">
+          <span class="coin-symbol">ETH</span>
+          <span class="coin-name">이더리움</span>
+        </div>
+        <p class="coin-headline">이더리움 업그레이드 소식, 커뮤니티 반응은?</p>
+        <span class="coin-tag">뉴스 준비 중</span>
+      </article>
+
+      <article class="coin-card">
+        <div class="coin-top">
+          <span class="coin-symbol">SOL</span>
+          <span class="coin-name">솔라나</span>
+        </div>
+        <p class="coin-headline">솔라나 생태계 확장, 신규 프로젝트 잇달아 등장</p>
+        <span class="coin-tag">뉴스 준비 중</span>
+      </article>
+
+      <article class="coin-card">
+        <div class="coin-top">
+          <span class="coin-symbol">XRP</span>
+          <span class="coin-name">리플</span>
+        </div>
+        <p class="coin-headline">리플, 규제 이슈 관련 최신 동향 정리</p>
+        <span class="coin-tag">뉴스 준비 중</span>
+      </article>
+
+      <article class="coin-card">
+        <div class="coin-top">
+          <span class="coin-symbol">DOGE</span>
+          <span class="coin-name">도지코인</span>
+        </div>
+        <p class="coin-headline">도지코인, 커뮤니티 주도 이벤트로 관심 집중</p>
+        <span class="coin-tag">뉴스 준비 중</span>
+      </article>
+
+      <article class="coin-card">
+        <div class="coin-top">
+          <span class="coin-symbol">ADA</span>
+          <span class="coin-name">카르다노</span>
+        </div>
+        <p class="coin-headline">카르다노 개발 로드맵 업데이트 소식</p>
+        <span class="coin-tag">뉴스 준비 중</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="section notice">
+    <div class="notice-box">
+      <strong>이 페이지는 시작 페이지입니다.</strong>
+      <p>실시간 뉴스 수집, 자동 번역, 코인별 상세 페이지는 다음 단계에서 추가할 예정이에요.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 코인브리핑. 투자 조언이 아닙니다.</p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
